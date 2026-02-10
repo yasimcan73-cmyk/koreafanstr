@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-RISE | Official Comeback Site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- TEMEL AYARLAR (RESET) --- */
+        :root {
+            --primary: #bc13fe; /* Neon Mor */
+            --secondary: #00f2ff; /* Neon Mavi */
+            --dark: #050505;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: white; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- NAVBAR (MENÜ) --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px); /* Buzlu cam efekti */
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- HERO SECTION (VİDEO ARKA PLAN) --- */
+        header {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #bg-video {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%; min-height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.4);
+        }
+
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            animation: glow 2s infinite alternate;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            margin-bottom: 40px;
+            color: #ccc;
+        }
+
+        .btn-main {
+            padding: 15px 40px;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-main::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 100%;
+            background-color: var(--secondary);
+            z-index: -1;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover { color: black; }
+        .btn-main:hover::before { width: 100%; }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--primary); }
+            to { text-shadow: 0 0 30px var(--primary), 0 0 10px white; }
+        }
+
+        /* --- BÖLÜMLER GENEL --- */
+        section { padding: 100px 50px; }
+        .section-title {
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* --- ÜYELER (KART TASARIMI) --- */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .member-card {
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 10px 30px rgba(188, 19, 254, 0.3);
+        }
+
+        .member-img {
+            width: 100%;
+            height: 350px;
+            background-color: #333; /* Resim yoksa gri durur */
+            object-fit: cover;
+            /* Örnek resim placeholder'ı */
+            background-image: url('https://source.unsplash.com/random/300x350/?fashion,portrait'); 
+            background-size: cover;
+        }
+
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .member-info h3 { color: var(--secondary); margin-bottom: 5px; text-transform: uppercase; }
+        .member-info p { color: #888; font-size: 0.9rem; }
+
+        /* --- ALBÜM / MÜZİK --- */
+        .music-section { background-color: #0a0a0a; }
+        .track-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .track {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .track:hover { background: rgba(188, 19, 254, 0.1); border-color: var(--primary); }
+        .track-number { color: var(--secondary); font-weight: bold; margin-right: 20px; }
+        .track-title { flex-grow: 1; font-weight: 500; }
+        .play-icon { color: var(--primary); cursor: pointer; transition: 0.2s; }
+        .play-icon:hover { transform: scale(1.2); color: white; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: black;
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .social-icons { margin-bottom: 20px; }
+        .social-icons a { margin: 0 15px; font-size: 1.5rem; color: #555; }
+        .social-icons a:hover { color: var(--secondary); }
+        .copyright { color: #444; font-size: 0.8rem; }
+
+        /* --- MOBİL UYUMLULUK --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav { padding: 20px; justify-content: center; }
+            .nav-links { display: none; } /* Mobilde menüyü gizledik basitlik için */
+            .logo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NEO-RISE</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#members">Members</a></li>
+            <li><a href="#music">Discography</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <h1>NEO-RISE</h1>
+            <p>THE 1ST MINI ALBUM: "CYBER DREAMS"</p>
+            <a href="#music" class="btn-main">ŞİMDİ DİNLE</a>
+        </div>
+    </header>
+
+    <section id="members">
+        <h2 class="section-title">THE MEMBERS</h2>
+        <div class="members-grid">
+            <div class="member-card">
+                <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="member-info">
+                    <h3>LUNA</h3>
+                    <p>Main Vocalist</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="member-info">
+                    <h3>KAI</h3>
+                    <p>Main Rapper</p>
+                </div>
+            </div>
+            <div class="member-card">
+                <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="member-info">
+                    <h3>SORA</h3>
+                    <p>Visual / Leader</p>
+                </div>
+            </div>
+             <div class="member-card">
+                <div class="member-img" style="background-image: url('https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=400&q=80');"></div>
+                <div class="member-info">
+                    <h3>MIN</h3>
+                    <p>Main Dancer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="music" class="music-section">
+        <h2 class="section-title">TRACKLIST</h2>
+        <div class="track-list">
+            <div class="track">
+                <span class="track-number">01.</span>
+                <span class="track-title">CYBER HEART (Title)</span>
+                <i class="fas fa-play play-icon"></i>
+            </div>
+            <div class="track">
+                <span class="track-number">02.</span>
+                <span class="track-title">NEON RAIN</span>
+                <i class="fas fa-play play-icon"></i>
+            </div>
+            <div class="track">
+                <span class="track-number">03.</span>
+                <span class="track-title">MIDNIGHT SEOUL</span>
+                <i class="fas fa-play play-icon"></i>
+            </div>
+            <div class="track">
+                <span class="track-number">04.</span>
+                <span class="track-title">GLITCH MODE</span>
+                <i class="fas fa-play play-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-spotify"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 NEO-RISE ENTERTAINMENT. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
